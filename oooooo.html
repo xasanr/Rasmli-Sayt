@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Rasmli Sayt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+    header {
+      background: #111;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    .slider {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .slider img {
+      width: 100%;
+      display: none;
+    }
+    .slider img.active {
+      display: block;
+    }
+    .container {
+      padding: 15px;
+      max-width: 700px;
+      margin: auto;
+    }
+    .box {
+      background: #fff;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    button {
+      padding: 8px 14px;
+      margin: 5px;
+      border: none;
+      background: #1e88e5;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Zamonaviy Rasmli Sayt</h1>
+  <p>Rasmlar avtomatik harakatlanadi</p>
+</header>
+
+<div class="slider">
+  <img class="active" id="img0"
+       src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='800' height='400' fill='%231e88e5'/><text x='50%' y='50%' fill='white' font-size='48' text-anchor='middle' dominant-baseline='middle'>Birinchi rasm</text></svg>">
+  <img id="img1"
+       src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='800' height='400' fill='%2343a047'/><text x='50%' y='50%' fill='white' font-size='48' text-anchor='middle' dominant-baseline='middle'>Ikkinchi rasm</text></svg>">
+  <img id="img2"
+       src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='800' height='400' fill='%23f4511e'/><text x='50%' y='50%' fill='white' font-size='48' text-anchor='middle' dominant-baseline='middle'>Uchinchi rasm</text></svg>">
+</div>
+
+<div class="container">
+  <div class="box">
+    <p>Bu sayt bitta HTML faylda. JavaScript ES5 da yozilgan.</p>
+    <button onclick="prevImg()">Oldingi</button>
+    <button onclick="nextImg()">Keyingi</button>
+  </div>
+</div>
+
+<script>
+  var current = 0;
+  var total = 3;
+
+  function showImage(index) {
+    var i;
+    for (i = 0; i < total; i++) {
+      document.getElementById("img" + i).className = "";
+    }
+    document.getElementById("img" + index).className = "active";
+  }
+
+  function nextImg() {
+    current = current + 1;
+    if (current >= total) {
+      current = 0;
+    }
+    showImage(current);
+  }
+
+  function prevImg() {
+    current = current - 1;
+    if (current < 0) {
+      current = total - 1;
+    }
+    showImage(current);
+  }
+
+  setInterval(function () {
+    nextImg();
+  }, 3000);
+</script>
+
+</body>
+</html>
